@@ -1,0 +1,36 @@
+<div class="regalo-container" *ngIf="!cargando && regalo">
+  <header class="header">
+    <h1>💖 {{ regalo.nombres }} 💖</h1>
+    <p class="fecha" *ngIf="regalo.fechaAniversario">
+      Nuestra fecha especial: {{ regalo.fechaAniversario | date:'longDate' }}
+    </p>
+  </header>
+
+  <!-- REPRODUCTOR DE MÚSICA -->
+  <section class="musica-section" *ngIf="regalo.musicaUrl">
+    <audio [src]="regalo.musicaUrl" controls autoplay loop class="audio-player"></audio>
+  </section>
+
+  <!-- DEDICATORIA ROMÁNTICA -->
+  <section class="dedicatoria-card">
+    <p>"{{ regalo.dedicatoria }}"</p>
+  </section>
+
+  <!-- GALERÍA DE FOTOS -->
+  <section class="galeria" *ngIf="regalo.fotos && regalo.fotos.length > 0">
+    <h2>Nuestros Momentos</h2>
+    <div class="grid-fotos">
+      <div class="foto-card" *ngFor="let foto of regalo.fotos">
+        <img [src]="foto" alt="Foto especial">
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="estado-container" *ngIf="cargando">
+  <p>Cargando tu sorpresa especial... ✨</p>
+</div>
+
+<div class="estado-container" *ngIf="error">
+  <p>No pudimos encontrar este regalo romántico o el enlace expiró. 💔</p>
+</div>

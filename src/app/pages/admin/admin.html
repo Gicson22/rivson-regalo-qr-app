@@ -1,0 +1,80 @@
+<div class="admin-container">
+  <h1>Panel de Administración - Regalos QR</h1>
+
+  <div class="grid-layout">
+    <!-- FORMULARIO DE CREACIÓN -->
+    <div class="card-form">
+      <h2>Crear Nuevo Regalo</h2>
+
+      <div class="form-group">
+        <label>Nombres de la Pareja:</label>
+        <input type="text" [(ngModel)]="nuevoRegalo.nombres" placeholder="Ej: Carlos & Sofia">
+      </div>
+
+      <div class="form-group">
+        <label>Fecha de Aniversario:</label>
+        <input type="date" [(ngModel)]="nuevoRegalo.fechaAniversario">
+      </div>
+
+      <div class="form-group">
+        <label>URL de Música / Canción (YouTube o MP3):</label>
+        <input type="text" [(ngModel)]="nuevoRegalo.musicaUrl" placeholder="https://...">
+      </div>
+
+      <div class="form-group">
+        <label>URLs de Fotos:</label>
+        <div *ngFor="let foto of nuevoRegalo.fotos; let i = index; trackBy: trackByIndex" class="foto-input">
+          <input type="text" [(ngModel)]="nuevoRegalo.fotos[i]" placeholder="URL de la foto {{i + 1}}">
+          <button type="button" (click)="eliminarFotoField(i)" *ngIf="nuevoRegalo.fotos.length > 1">X</button>
+        </div>
+        <button type="button" class="btn-secundario" (click)="agregarFotoField()">+ Agregar otra foto</button>
+      </div>
+
+      <div class="form-group">
+        <label>Dedicatoria / Mensaje Romántico:</label>
+        <textarea [(ngModel)]="nuevoRegalo.dedicatoria" rows="4" placeholder="Escribe el mensaje especial aquí..."></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" (click)="guardar()" [disabled]="cargando">
+        {{ cargando ? 'Guardando...' : 'Guardar y Generar QR' }}
+      </button>
+    </div>
+
+    <!-- SECCIÓN DE LA TABLA DE REGISTROS (Para que veas que se van guardando) -->
+    <div class="card-lista">
+      <h2>Regalos Registrados</h2>
+      <ul>
+        <li *ngFor="let r of regalos">
+          <strong>{{ r.nombres }}</strong> - <a [href]="'/regalo/' + r.id" target="_blank">Ver página</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RESULTADO Y CÓDIGO QR GENERADO (FUERA DEL GRID PARA QUE SE VEA CLARITO ABAJO) -->
+  <div class="card-qr-banner" *ngIf="regaloCreadoUrl" style="margin-top: 30px; padding: 25px; background: #e8f5e9; border: 2px solid #4caf50; border-radius: 8px; text-align: center;">
+    <h2>¡QR Generado con Éxito! 🎉</h2>
+    <p>Escanea o comparte este enlace con tu persona especial:</p>
+    <p><a [href]="regaloCreadoUrl" target="_blank" style="font-weight: bold; color: #2e7d32;">{{ regaloCreadoUrl }}</a></p>
+
+    <div class="qr-box" style="margin-top: 15px; display: inline-block; background: white; padding: 15px; border-radius: 6px;">
+      <qrcode [qrdata]="regaloCreadoUrl" [width]="256" [errorCorrectionLevel]="'M'"></qrcode>
+    </div>
+  </div>
+
+  <!-- test -->
+   <div style="margin-top: 30px; padding: 25px; background: #fff3cd; border: 2px solid #ffecb5; border-radius: 8px; text-align: center;">
+    <h2>🔍 Estado de la URL del QR:</h2>
+    <p><strong>Contenido de regaloCreadoUrl:</strong> {{ regaloCreadoUrl || 'ESTÁ VACÍO' }}</p>
+
+    <!-- Si hay URL, mostramos un enlace directo y el QR -->
+    <div *ngIf="regaloCreadoUrl">
+      <p><a [href]="regaloCreadoUrl" target="_blank" style="font-weight: bold; color: #0d6efd;">Abrir página del regalo</a></p>
+      
+      <div style="margin-top: 15px; display: inline-block; background: white; padding: 15px; border-radius: 6px;">
+        <qrcode [qrdata]="regaloCreadoUrl" [width]="256" [errorCorrectionLevel]="'M'"></qrcode>
+      </div>
+    </div>
+  </div>
+
+</div>
