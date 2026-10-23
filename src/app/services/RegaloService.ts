@@ -11,6 +11,10 @@ export class RegaloService {
   private injector = inject(EnvironmentInjector);
   private coleccionPath = 'regalos';
 
+  // Credenciales de Cloudinary
+  private cloudName = 'hac9neg3';
+  private uploadPreset = 'regalos_preset';
+
   obtenerTodos(): Observable<Regalo[]> {
     return runInInjectionContext(this.injector, () => {
       const refCol = collection(this.firestore, this.coleccionPath);
@@ -46,4 +50,29 @@ export class RegaloService {
       return await addDoc(refCol, regalo);
     });
   }
+
+  // Método para subir audio o imágenes a Cloudinary de forma gratuita
+  async subirArchivoCloudinary(file: File, esAudio: boolean = false): Promise<string> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', this.uploadPreset);
+    
+    // Si es audio, usamos 'video'; si es foto, dejamos que Cloudinary lo procese por defecto
+    if (esAudio) {
+      formData.append('resource_type', 'video');
+    }
+
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${this.cloudName}/upload`, {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!response.ok) {
+      throw new Error('Error al subir el archivo multimedia a Cloudinary');
+    }
+
+    const data = await response.json();
+    return data.secure_url; // Retorna la URL directa y pública lista para usar
+  }
+  
 }

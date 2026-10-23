@@ -5,6 +5,7 @@ import { routes } from './app.routes';
 // Importaciones de Firebase para Angular
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { getStorage, provideStorage } from '@angular/fire/storage'; // <--- 1. Importa esto
 
 // Tus credenciales de Firebase
 const firebaseConfig = {
@@ -20,8 +21,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    // Inicialización global de Firebase y Firestore en tu app
+    // Inicialización global de Firebase, Firestore y Storage en tu app
     provideFirebaseApp(() => initializeApp(firebaseConfig)),
-    provideFirestore(() => getFirestore())
+    provideFirestore(() => getFirestore()),
+    provideStorage(() => getStorage()) // <--- 2. Agrégalo aquí en los providers
   ]
 };

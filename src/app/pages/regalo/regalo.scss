@@ -1,88 +1,590 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@400;500;600&display=swap');
+
+// CONTENEDOR PRINCIPAL Y BASE
 .regalo-container {
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-  min-height: 100vh;
-  background: linear-gradient(180deg, #fff0f3 0%, #ffccd5 100%);
-  font-family: 'Georgia', serif;
-  text-align: center;
-  color: #590d22;
+max-width: 480px;
+margin: 0 auto;
+padding: 0;
+font-family: 'Poppins', sans-serif;
+background-color: #fcf4f2;
+width: 100%;
+height: 100vh;
+overflow-y: auto;
+box-sizing: border-box;
+position: relative;
+
+&::-webkit-scrollbar { display: none; }
+-ms-overflow-style: none;
+scrollbar-width: none;
 }
 
-.header {
-  margin-bottom: 2rem;
+// --------------------------------------------------
+// 1. TARJETAS A PANTALLA COMPLETA
+// --------------------------------------------------
 
-  h1 {
-    font-size: 2.2rem;
-    color: #a4133c;
-  }
-
-  .fecha {
-    font-style: italic;
-    color: #800f2f;
-    font-size: 0.95rem;
-  }
+// TARJETA HERO DE BIENVENIDA (PASO 1)
+#tarjeta-inicio {
+height: 100vh;
+margin: 0;
+border-radius: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+width: 100%;
+box-sizing: border-box;
+overflow: hidden;
+position: relative;
+background: radial-gradient(circle at center, #ffffff 0%, #fdf0ee 60%, #f7dcd9 100%);
+box-shadow: inset 0 0 50px rgba(230, 92, 101, 0.15);
 }
 
-.audio-player {
-  width: 100%;
-  margin-bottom: 1.5rem;
-  border-radius: 20px;
+// TARJETAS PARA LOS PASOS 2 Y 3 (CARTA Y GALERÍA)
+.tarjeta-pantalla-completa {
+height: 100vh;
+width: 100%;
+margin: 0;
+border-radius: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+box-sizing: border-box;
+position: relative;
+background: linear-gradient(145deg, #ffffff 0%, #fff7f6 100%);
+padding: 20px;
+overflow: hidden;
+
+.contenido-centrado-paso {
+width: 100%;
+max-width: 380px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 20px;
+}
 }
 
-.dedicatoria-card {
-  background: rgba(255, 255, 255, 0.85);
-  padding: 1.5rem;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(164, 19, 60, 0.1);
-  margin-bottom: 2rem;
-  backdrop-filter: blur(5px);
+// --------------------------------------------------
+// 2. ANIMACIONES HERO (CUPIDO, DESTELLO Y BOMBARDA)
+// --------------------------------------------------
 
-  p {
-    font-size: 1.15rem;
-    line-height: 1.6;
-    color: #590d22;
-  }
+// CAPA DE CORAZONES FLOTANTES DE FONDO
+.fondo-animado-corazones {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 1;
+
+.corazon-fondo {
+position: absolute;
+font-size: 1.2rem;
+opacity: 0.35;
+animation: flotarCorazon 6s infinite linear;
+
+&:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s; }
+&:nth-child(2) { left: 30%; animation-duration: 7s; animation-delay: 1.5s; font-size: 1.6rem; }
+&:nth-child(3) { left: 60%; animation-duration: 5.5s; animation-delay: 0.5s; }
+&:nth-child(4) { left: 85%; animation-duration: 6.5s; animation-delay: 2s; font-size: 1.4rem; }
+
+
+
+}
 }
 
-.galeria {
-  h2 {
-    font-size: 1.4rem;
-    color: #a4133c;
-    margin-bottom: 1rem;
-  }
+// CUPIDO FLOTANDO DE LADO
+.cupido-silueta-contenedor {
+position: absolute;
+bottom: 25px;
+left: 15px;
+width: 85px;
+height: 85px;
+z-index: 3;
+animation: flotarCupidoLado 3s ease-in-out infinite alternate;
+
+.cupido-imagen-real {
+width: 100%;
+height: 100%;
+object-fit: contain;
+mix-blend-mode: multiply;
+filter: drop-shadow(0 4px 10px rgba(184, 59, 72, 0.35));
+}
 }
 
-.grid-fotos {
+// ESTRELLA FUGAZ / DESTELLO DIAGONAL
+.estrella-fugaz-disparada {
+position: absolute;
+bottom: 60px;
+left: 60px;
+font-size: 1.5rem;
+z-index: 10;
+pointer-events: none;
+display: flex;
+align-items: center;
+gap: 4px;
+animation: disparoEstrellaFugaz 3.5s infinite cubic-bezier(0.25, 1, 0.5, 1);
+
+.nucleo-fugaz {
+font-size: 1.8rem;
+filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+animation: giroDestello 1.5s infinite linear;
+}
+}
+
+// EXPLOSIÓN TIPO BOMBARDA EN ABANICO
+.explosion-bombarda {
+position: absolute;
+top: 12%;
+left: 50%;
+transform: translateX(-50%);
+width: 1px;
+height: 1px;
+z-index: 11;
+pointer-events: none;
+
+.pista-corazon {
+position: absolute;
+font-size: 1.4rem;
+opacity: 0;
+
+&.c1 { animation: estallidoAbanico1 3.5s infinite ease-out; }
+&.c2 { animation: estallidoAbanico2 3.5s infinite ease-out; }
+&.c3 { animation: estallidoAbanico3 3.5s infinite ease-out; }
+&.c4 { animation: estallidoAbanico4 3.5s infinite ease-out; }
+&.c5 { animation: estallidoAbanico5 3.5s infinite ease-out; }
+&.c6 { animation: estallidoAbanico6 3.5s infinite ease-out; }
+&.c7 { animation: estallidoAbanico7 3.5s infinite ease-out; }
+&.c8 { animation: estallidoAbanico8 3.5s infinite ease-out; }
+
+
+
+}
+}
+
+// CONTENIDO PRINCIPAL HERO
+.contenido-hero {
+width: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+z-index: 4;
+
+.corazon-insignia {
+font-size: 3.5rem;
+animation: latidoEspecial 1.8s infinite ease-in-out;
+margin-bottom: 5px;
+filter: drop-shadow(0 6px 15px rgba(230, 92, 101, 0.4));
+}
+
+.nombres-romanticos {
+font-family: 'Playfair Display', serif;
+font-size: 2.5rem;
+color: #6b2d35;
+font-weight: 600;
+margin: 0;
+line-height: 1.2;
+text-shadow: 0 2px 10px rgba(184, 59, 72, 0.15);
+}
+
+.fecha-subtitulo {
+font-size: 1rem;
+color: #a4636b;
+font-style: italic;
+margin-bottom: 15px;
+letter-spacing: 0.5px;
+}
+}
+
+.accion-paso-hero {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+width: 100%;
+
+.indicador-pulso {
+font-size: 0.85rem;
+color: #b76e79;
+letter-spacing: 0.5px;
+animation: fadeInOut 2s infinite ease-in-out;
+}
+}
+
+.btn-principal-romantico {
+background: linear-gradient(135deg, #d95360 0%, #7d333b 100%);
+color: #fff8f8;
+font-family: serif;
+font-style: italic;
+font-size: 1.1rem;
+font-weight: 500;
+padding: 14px 28px;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+box-shadow: 0 8px 20px rgba(125, 51, 59, 0.35);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+white-space: nowrap;
+
+&:hover {
+transform: translateY(-2px);
+box-shadow: 0 12px 25px rgba(125, 51, 59, 0.45);
+}
+}
+
+// --------------------------------------------------
+// 3. ESTILOS PASO 2 (DEDICATORIA) Y TRANSICIONES
+// --------------------------------------------------
+
+.subtitulo-seccion {
+  color: #b83b48;
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.texto-romantico {
+  font-size: 1.05rem;
+  color: #881337; // Tono vino oscuro para que resalte elegante
+  line-height: 1.6;
+  font-style: italic;
+  
+  /* AQUÍ ESTÁ EL CAMBIO: Fondo degradado pastel romántico en vez de blanco puro */
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+  padding: 22px;
+  border-radius: 18px;
+  border: 2px solid #fecdd3 !important;
+  box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.12) !important;
+}
+
+// TRANSICIÓN FLUIDA ENTRE TARJETAS
+.tarjeta-bloque {
+transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+transform: translateY(0);
+opacity: 1;
+
+&.animate-fade {
+animation: deslizarSuave 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+}
+
+@keyframes deslizarSuave {
+0% {
+opacity: 0;
+transform: translateY(30px);
+}
+100% {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+// --------------------------------------------------
+// 4. REPRODUCTOR FLOTANTE SUPERIOR DERECHA
+// --------------------------------------------------
+
+.reproductor-flotante-superior {
+position: fixed !important;
+top: 15px !important;
+right: 15px !important;
+z-index: 99999 !important;
+width: max-content;
+
+.btn-audio-flotante {
+display: flex;
+align-items: center;
+gap: 8px;
+background: linear-gradient(135deg, #b83b48, #e65c65);
+color: white;
+border: none;
+padding: 8px 16px;
+border-radius: 30px;
+font-size: 0.85rem;
+font-weight: 600;
+box-shadow: 0 4px 15px rgba(184, 59, 72, 0.4);
+cursor: pointer;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+&:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(184, 59, 72, 0.6);
+}
+
+.icono-reproducir {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-
-  .foto-card {
-    background: white;
-    padding: 10px 10px 25px 10px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    transform: rotate(-1deg);
-
-    &:nth-child(even) {
-      transform: rotate(1deg);
-    }
-
-    img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      display: block;
-    }
-  }
-}
-
-.estado-container {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  font-size: 1.2rem;
-  color: #a4133c;
+  justify-content: center;
 }
+
+
+
+}
+}
+
+// --------------------------------------------------
+// 5. GALERÍA DE FOTOS POLAROID CON INCLINACIÓN ALTERNA
+// --------------------------------------------------
+
+.titulo-momentos {
+color: #6b2d35;
+font-size: 1.35rem;
+margin-bottom: 18px;
+font-weight: 600;
+font-family: 'Playfair Display', serif;
+}
+
+.slider-diapositiva-wrapper {
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+width: 100%;
+
+// FLECHAS ORIGINALES
+.btn-flecha {
+background-color: rgba(184, 59, 72, 0.9);
+border: none;
+color: white;
+font-size: 1.1rem;
+width: 38px;
+height: 38px;
+border-radius: 50%;
+cursor: pointer;
+z-index: 10;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+&.izquierda { position: absolute; left: -5px; }
+&.derecha { position: absolute; right: -5px; }
+
+
+
+}
+
+.slider-viewport {
+width: 270px;
+margin: 0 auto;
+overflow: visible;
+
+// MARCO POLAROID REAL
+.polaroid-card {
+  background: #ffffff; 
+  padding: 12px 12px 20px 12px; 
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(184, 59, 72, 0.18); 
+  border: 1px solid #f2d2ce;
+  transition: transform 0.4s ease;
+
+  // INCLINACIÓN ALTERNADA (IMPARES IZQUIERDA, PARES DERECHA)
+  &:nth-child(odd) {
+    transform: rotate(-2.5deg);
+    &:hover { transform: rotate(0deg) scale(1.02); }
+  }
+  &:nth-child(even) {
+    transform: rotate(2.5deg);
+    &:hover { transform: rotate(0deg) scale(1.02); }
+  }
+
+  .media-item { 
+    width: 100%; 
+    height: 260px; 
+    object-fit: cover; 
+    border-radius: 10px; 
+  }
+  
+  .polaroid-pie { 
+    margin-top: 12px; 
+    font-size: 0.95rem; 
+    color: #b83b48; 
+    font-family: 'Playfair Display', serif; 
+    font-style: italic; 
+  }
+}
+
+
+
+}
+}
+
+// PUNTOS INDICADORES DE GALERÍA
+.slider-dots {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-top: 16px;
+
+span {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background-color: #e0b8bc;
+transition: all 0.3s ease;
+cursor: pointer;
+
+&.active { 
+  width: 22px; 
+  border-radius: 6px; 
+  background-color: #b83b48; 
+} 
+
+
+
+}
+}
+
+// --------------------------------------------------
+// 6. ANIMACIONES DE TRANSICIÓN TIPO POWERPOINT
+// --------------------------------------------------
+
+.ppt-zoom-dramatico { animation: pptZoomDramatico 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes pptZoomDramatico {
+0% { opacity: 0; transform: scale(0.7) rotate(-5deg); }
+100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.ppt-deslizamiento-derecha { animation: pptDeslizarDer 0.5s ease-out forwards; }
+@keyframes pptDeslizarDer {
+0% { opacity: 0; transform: translateX(60px); }
+100% { opacity: 1; transform: translateX(0); }
+}
+
+.ppt-deslizamiento-izquierda { animation: pptDeslizarIzq 0.5s ease-out forwards; }
+@keyframes pptDeslizarIzq {
+0% { opacity: 0; transform: translateX(-60px); }
+100% { opacity: 1; transform: translateX(0); }
+}
+
+.ppt-caida-desde-arriba { animation: pptCaidaArriba 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes pptCaidaArriba {
+0% { opacity: 0; transform: translateY(-70px) rotate(5deg); }
+100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+.ppt-rebote-elastico { animation: pptRebote 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards; }
+@keyframes pptRebote {
+0% { opacity: 0; transform: scale(0.4); }
+60% { opacity: 1; transform: scale(1.05); }
+100% { opacity: 1; transform: scale(1); }
+}
+
+.ppt-giro-3d { animation: pptGiro3D 0.6s ease-in-out forwards; transform-style: preserve-3d; }
+@keyframes pptGiro3D {
+0% { opacity: 0; transform: perspective(600px) rotateY(90deg); }
+100% { opacity: 1; transform: perspective(600px) rotateY(0deg); }
+}
+
+.ppt-desenfoque-fade { animation: pptBlurFade 0.6s ease-out forwards; }
+@keyframes pptBlurFade {
+0% { opacity: 0; filter: blur(10px); transform: scale(0.95); }
+100% { opacity: 1; filter: filter(0); transform: scale(1); }
+}
+
+.ppt-persiana-vertical { animation: pptPersiana 0.5s ease-in-out forwards; }
+@keyframes pptPersiana {
+0% { opacity: 0; transform: scaleY(0.1); }
+100% { opacity: 1; transform: scaleY(1); }
+}
+
+.ppt-escala-desde-centro { animation: pptEscalaCentro 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+@keyframes pptEscalaCentro {
+0% { opacity: 0; transform: scale(0.2) rotate(-10deg); }
+100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.ppt-barrido-diagonal { animation: pptBarridoDiag 0.6s ease-out forwards; }
+@keyframes pptBarridoDiag {
+0% { opacity: 0; transform: translate(-50px, -50px) rotate(-10deg); }
+100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+}
+
+// --------------------------------------------------
+// KEYFRAMES COMPLEMENTARIOS
+// --------------------------------------------------
+
+@keyframes disparoEstrellaFugaz {
+0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(-45deg); }
+15% { opacity: 1; }
+40% { opacity: 1; transform: translate(120px, -380px) scale(1.3) rotate(0deg); }
+45%, 100% { opacity: 0; transform: translate(130px, -400px) scale(0) rotate(45deg); }
+}
+
+@keyframes giroDestello {
+0% { transform: rotate(0deg) scale(1); }
+50% { transform: rotate(15deg) scale(1.2); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1)); }
+100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes estallidoAbanico1 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(-60px, -20px) scale(1.3); }
+100% { opacity: 0; transform: translate(-120px, 160px) rotate(-45deg) scale(0.8); }
+}
+@keyframes estallidoAbanico2 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(-30px, -60px) scale(1.4); }
+100% { opacity: 0; transform: translate(-50px, 200px) rotate(30deg) scale(0.9); }
+}
+@keyframes estallidoAbanico3 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(30px, -60px) scale(1.3); }
+100% { opacity: 0; transform: translate(50px, 200px) rotate(60deg) scale(0.7); }
+}
+@keyframes estallidoAbanico4 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(60px, -20px) scale(1.2); }
+100% { opacity: 0; transform: translate(130px, 170px) scale(0.6); }
+}
+@keyframes estallidoAbanico5 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(0px, -80px) scale(1.5); }
+100% { opacity: 0; transform: translate(10px, 220px) scale(0.5); }
+}
+@keyframes estallidoAbanico6 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(-80px, -40px) scale(1.2); }
+100% { opacity: 0; transform: translate(-160px, 120px) scale(0.7); }
+}
+@keyframes estallidoAbanico7 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(80px, -40px) scale(1.3); }
+100% { opacity: 0; transform: translate(160px, 130px) scale(0.8); }
+}
+@keyframes estallidoAbanico8 {
+0%, 40% { opacity: 0; transform: translate(0, 0) scale(0.2); }
+45% { opacity: 1; transform: translate(0px, -30px) scale(1.4); }
+100% { opacity: 0; transform: translate(0px, 180px) scale(0.6); }
+}
+
+@keyframes flotarCupidoLado {
+0% { transform: translateY(0) rotate(-3deg); }
+100% { transform: translateY(-10px) rotate(4deg); }
+}
+
+@keyframes flotarCorazon {
+0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+20% { opacity: 0.4; }
+80% { opacity: 0.4; }
+100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes latidoEspecial {
+0%, 100% { transform: scale(1); }
+30% { transform: scale(1.15) rotate(-3deg); }
+60% { transform: scale(1.08) rotate(3deg); }
+}
+
+@keyframes fadeInOut { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+.animate-fade { animation: fadeInUp 0.7s ease-out forwards; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.estado-container { text-align: center; padding: 50px; font-size: 1.2rem; color: #b83b48; }

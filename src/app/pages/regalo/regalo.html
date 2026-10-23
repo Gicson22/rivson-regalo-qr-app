@@ -1,36 +1,114 @@
 <div class="regalo-container" *ngIf="!cargando && regalo">
-  <header class="header">
-    <h1>💖 {{ regalo.nombres }} 💖</h1>
-    <p class="fecha" *ngIf="regalo.fechaAniversario">
-      Nuestra fecha especial: {{ regalo.fechaAniversario | date:'longDate' }}
-    </p>
-  </header>
+  
+  <!-- TARJETA 1: HERO VIVO CON CUPIDO Y BOMBARDA -->
+  <div class="tarjeta-bloque tarjeta-hero-inicio" id="tarjeta-inicio">
+    
+    <!-- Corazones de fondo flotando -->
+    <div class="fondo-animado-corazones">
+      <span class="corazon-fondo">💕</span>
+      <span class="corazon-fondo">💖</span>
+      <span class="corazon-fondo">✨</span>
+      <span class="corazon-fondo">💗</span>
+    </div>
 
-  <!-- REPRODUCTOR DE MÚSICA -->
-  <section class="musica-section" *ngIf="regalo.musicaUrl">
-    <audio [src]="regalo.musicaUrl" controls autoplay loop class="audio-player"></audio>
-  </section>
+    <!-- CUPIDO REAL FLOTANDO ABAJO DE LADO -->
+    <div class="cupido-silueta-contenedor">
+      <img src="cupido.png" alt="Cupido" class="cupido-imagen-real" />
+    </div>
 
-  <!-- DEDICATORIA ROMÁNTICA -->
-  <section class="dedicatoria-card">
-    <p>"{{ regalo.dedicatoria }}"</p>
-  </section>
+    <!-- ESTRELLA FUGAZ / DESTELLO QUE DISPARA HACIA ARRIBA -->
+    <div class="estrella-fugaz-disparada">
+      <span class="nucleo-fugaz">🔥</span>
+    </div>
 
-  <!-- GALERÍA DE FOTOS -->
-  <section class="galeria" *ngIf="regalo.fotos && regalo.fotos.length > 0">
-    <h2>Nuestros Momentos</h2>
-    <div class="grid-fotos">
-      <div class="foto-card" *ngFor="let foto of regalo.fotos">
-        <img [src]="foto" alt="Foto especial">
+    <!-- EXPLOSIÓN TIPO BOMBARDA/ABANICO DE CORAZONES EN LA ESQUINA -->
+    <div class="explosion-bombarda">
+      <span class="pista-corazon c1">💖</span>
+      <span class="pista-corazon c2">💕</span>
+      <span class="pista-corazon c3">💗</span>
+      <span class="pista-corazon c4">❤️</span>
+      <span class="pista-corazon c5">✨</span>
+      <span class="pista-corazon c6">💖</span>
+      <span class="pista-corazon c7">✨</span>
+      <span class="pista-corazon c8">💕</span>
+    </div>
+
+    <div class="contenido-hero">
+      <div class="corazon-insignia">💖</div>
+      <h1 class="nombres-romanticos">{{ regalo.nombres }}</h1>
+      <p class="fecha-subtitulo" *ngIf="regalo.fechaAniversario">
+        {{ regalo.fechaAniversario | date:'longDate' }}
+      </p>
+
+      <div class="accion-paso-hero" *ngIf="pasoActual === 1">
+        <button class="btn-principal-romantico" (click)="revelarDedicatoria()">
+          💖 Para el amor de mi vida 💖
+        </button>
+        <span class="indicador-pulso">Presiona aquí</span>
       </div>
     </div>
-  </section>
+  </div>
+
+  <audio #audioPlayer [src]="regalo.musicaUrl" loop preload="auto" (play)="reproduciendoAudio = true" (pause)="reproduciendoAudio = false"></audio>
+
+  <!-- TARJETA 2: DEDICATORIA (Aparece fluidamente abajo con >= 2) -->
+  <div class="tarjeta-bloque tarjeta-pantalla-completa animate-fade" id="tarjeta-dedicatoria" *ngIf="pasoActual >= 2">
+    <div class="contenido-centrado-paso">
+      <div class="icono-flotante">✨ 💖 ✨</div>
+      <h3 class="subtitulo-seccion">Un mensaje especial para ti</h3>
+      <p class="texto-romantico">"{{ regalo.dedicatoria }}"</p>
+
+      <div class="accion-paso" *ngIf="pasoActual === 2 && regalo.fotos && regalo.fotos.length > 0">
+        <button class="btn-principal-romantico" (click)="revelarGaleria()">
+          📸 Ver nuestros momentos 📸
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARJETA 3: GALERÍA TIPO DIAPOSITIVA (Aparece fluidamente abajo con >= 3) -->
+  <div class="tarjeta-bloque tarjeta-pantalla-completa animate-fade" id="tarjeta-galeria" *ngIf="pasoActual >= 3 && regalo.fotos && regalo.fotos.length > 0"
+       (mouseenter)="detenerSliderAutomatico()" (mouseleave)="iniciarSliderAutomatico()">
+    
+    <div class="contenido-centrado-paso">
+      <h2 class="titulo-momentos">Nuestros Momentos 📸</h2>
+      
+      <div class="slider-diapositiva-wrapper">
+        <button class="btn-flecha izquierda" (click)="cambiarSlide(-1)">&#10094;</button>
+        
+        <div class="slider-viewport">
+          <div class="polaroid-card" [ngClass]="claseAnimacionActual" 
+               *ngFor="let multimedia of regalo.fotos; let i = index" 
+               [style.display]="i === indiceSlideActual ? 'block' : 'none'">
+            <div class="polaroid-inner">
+              <video *ngIf="esVideo(multimedia)" [src]="multimedia" controls muted playsinline class="media-item"></video>
+              <img *ngIf="!esVideo(multimedia)" [src]="multimedia" alt="Recuerdo especial" class="media-item">
+            </div>
+            <p class="polaroid-pie">Momento {{ i + 1 }} de {{ regalo.fotos.length }} ❤️</p>
+          </div>
+        </div>
+
+        <button class="btn-flecha derecha" (click)="cambiarSlide(1)">&#10095;</button>
+      </div>
+
+      <!-- Puntos indicadores -->
+      <div class="slider-dots">
+        <span *ngFor="let foto of regalo.fotos; let i = index" 
+              [class.active]="i === indiceSlideActual" 
+              (click)="seleccionarSlide(i)"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPRODUCTOR FLOTANTE SUPERIOR -->
+  <div class="reproductor-flotante-superior" *ngIf="pasoActual >= 2">
+    <button class="btn-audio-flotante" (click)="togglePlayAudio()">
+      <span class="icono-reproducir">{{ reproduciendoAudio ? '⏸' : '▶' }}</span>
+      <span class="texto-cancion">{{ reproduciendoAudio ? 'Pausar música' : 'Nuestra canción' }}</span>
+    </button>
+  </div>
+
 </div>
 
-<div class="estado-container" *ngIf="cargando">
-  <p>Cargando tu sorpresa especial... ✨</p>
-</div>
-
-<div class="estado-container" *ngIf="error">
-  <p>No pudimos encontrar este regalo romántico o el enlace expiró. 💔</p>
-</div>
+<div class="estado-container" *ngIf="cargando"><p>Cargando tu sorpresa especial... ✨</p></div>
+<div class="estado-container" *ngIf="error"><p>No pudimos encontrar este regalo romántico o el enlace expiró. 💔</p></div>
